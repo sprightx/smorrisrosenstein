@@ -912,6 +912,40 @@ body.page-entry {
   margin-top: 1.5rem;
 }
 
+/* Pull quote inside article prose */
+.entry__quote {
+  margin: 1.5rem 0;
+  padding: 0.15rem 0 0.15rem 1.25rem;
+  border-left: 2px solid var(--color-link-underline);
+}
+
+.entry__quote p {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* Inline link inside article prose */
+.entry__link {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-link-underline);
+  transition: border-bottom-color 0.2s ease;
+}
+
+.entry__link:hover {
+  border-bottom-color: var(--color-text-primary);
+}
+
+.entry__link:focus-visible {
+  outline: 2px solid var(--color-link-hover);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .entry__body strong,
 .entry__step strong,
 .entry__list-item strong {

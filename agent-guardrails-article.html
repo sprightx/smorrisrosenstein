@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="How I brief AI marketing agents: hard guardrails for claims, terminology and banned terms, and written reasons about the buyer for every case the guardrails don't cover.">
+  <title>Tell your agents what they can't say but also tell them why — Sam Morris-Rosenstein</title>
+
+  <link rel="canonical" href="https://smorrisrosenstein.com/agent-guardrails-article.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sam Morris-Rosenstein">
+  <meta property="og:url" content="https://smorrisrosenstein.com/agent-guardrails-article.html">
+  <meta property="og:title" content="Tell your agents what they can't say but also tell them why — Sam Morris-Rosenstein">
+  <meta property="og:description" content="How I brief AI marketing agents: hard guardrails for claims, terminology and banned terms, and written reasons about the buyer for every case the guardrails don't cover.">
+  <meta property="og:image" content="https://smorrisrosenstein.com/assets/work/agent-guardrails-1600.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram: guardrail files and buyer persona reasons feed a writing agent. In its draft, a banned term is blocked by a lint hook, and a phrase no rule covers is revised using the Quality persona's reason">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tell your agents what they can't say but also tell them why — Sam Morris-Rosenstein">
+  <meta name="twitter:description" content="How I brief AI marketing agents: hard guardrails for claims, terminology and banned terms, and written reasons about the buyer for every case the guardrails don't cover.">
+  <meta name="twitter:image" content="https://smorrisrosenstein.com/assets/work/agent-guardrails-1600.png">
+  <meta name="twitter:image:alt" content="Diagram: guardrail files and buyer persona reasons feed a writing agent. In its draft, a banned term is blocked by a lint hook, and a phrase no rule covers is revised using the Quality persona's reason">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Space+Grotesk:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="page-entry">
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="site-nav__inner">
+      <a href="work.html" class="link" aria-label="Back to my work">Work</a>
+      <a href="https://www.linkedin.com/in/smorrisrosenstein/" class="link" aria-label="Sam Morris on LinkedIn"
+        target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <button type="button" class="link" id="email-trigger" aria-label="Email Sam Morris">Email</button>
+    </div>
+  </nav>
+
+  <main class="entry">
+    <article>
+      <header class="entry__header">
+        <a href="index.html" class="hero__identity identity-link" aria-label="Go to homepage">
+          <img src="assets/sam-photo.jpg" alt="Sam Morris-Rosenstein" class="hero__photo" width="36" height="36">
+          <p class="hero__name">SAM MORRIS-ROSENSTEIN</p>
+        </a>
+        <h1 class="hero__title">Tell your agents what they can't say but also tell them why</h1>
+      </header>
+
+      <section class="entry__section">
+        <p class="entry__body">Most marketers brief AI agents to produce marketing outputs in one of two ways, and
+          neither is sufficient on its own.</p>
+        <p class="entry__body">The first is the rulebook approach. Users brainstorm a list of things the agent shouldn't
+          say. Someone adds a line: don't say &ldquo;revolutionary&rdquo;, don't say &ldquo;seamless&rdquo;, always
+          spell out the acronym on first use. The list grows to hundreds of lines, and the agent (generally) respects
+          them. Then it runs into a case that none of those rules cover and it produces something wrong.</p>
+        <p class="entry__body">The second is the brand-voice approach. &ldquo;Confident but not arrogant. Expert but
+          approachable.&rdquo; It's pleasant to read and impossible to check. There's no floor, so nothing stops the
+          agent from inventing a metric or using a regulatory term loosely, as long as the sentence sounds on-brand.</p>
+        <p class="entry__body">When you market to highly technical buyers, neither approach holds up. The first
+          approach creates a system that needs constant supervision and refinement, while the second creates a system
+          that is impossible to actually evaluate.</p>
+        <p class="entry__body">After hundreds of hours producing marketing outputs agentically, the approach I've landed
+          on is to create a layered system that gives agents explicit instructions <strong>and</strong> the underlying
+          reasoning behind them, so the agent can make good decisions when it runs into a case that isn't covered by the
+          rules.</p>
+      </section>
+
+      <section class="entry__section">
+        <h2 class="entry__heading">Guardrails are a floor, not a map</h2>
+        <p class="entry__body">A guardrail is something you either break or don't. In my setup there are three kinds:</p>
+        <ul class="entry__list">
+          <li class="entry__list-item"><strong>Claims.</strong> Every metric, percentage and customer result must trace
+            to an approved proof-point library. If it isn't in the library, it doesn't go in the copy.</li>
+          <li class="entry__list-item"><strong>Terminology.</strong> Domain terms have one meaning and get used one way.
+            &ldquo;Validated&rdquo; describes a system that has been through computer system validation. It isn't a
+            synonym for &ldquo;proven&rdquo;.</li>
+          <li class="entry__list-item"><strong>Banned terms.</strong> Hype words, plus a few phrases that would put us in
+            the wrong product category.</li>
+        </ul>
+        <p class="entry__body">The test for whether something belongs here is whether it can be checked without
+          judgement. If it can, it shouldn't depend on the agent remembering it. Banned terms and category mistakes are
+          blocked by a lint hook before a file is written, and a metric hook lists any figure that isn't in our approved
+          sources. I wrote about those hooks in <a href="sme-agent-article.html" class="entry__link">The agent that's
+            allowed to say no</a>.</p>
+        <p class="entry__body">Guardrails are essential, and they're also the easy part. The trouble starts when they're
+          the whole strategy. Every rule on the list was written after something went wrong, which makes the list a
+          record of past failures. The next failure will be one nobody has written down yet. You can keep adding rules,
+          but you'll always be one mistake behind, and a long enough list becomes cumbersome to maintain and can end up
+          contradicting itself with edge cases, caveats, and exceptions.</p>
+      </section>
+
+      <section class="entry__section">
+        <h2 class="entry__heading">Reasons tell the agent how to think so it can make decisions when the rules don't
+          apply</h2>
+        <p class="entry__body">The other half of the brief is the reasoning behind the rules. Here is an example:</p>
+        <blockquote class="entry__quote">
+          <p>Pharma quality leaders sign off on decisions that regulators inspect and that can carry personal
+            liability, so they reject any claim they can't verify and defend, especially absolute outcome claims like
+            &ldquo;eliminates&rdquo; or &ldquo;ensures compliance.&rdquo; They don't want hedging; they want precise,
+            scoped claims tied to evidence.</p>
+        </blockquote>
+        <p class="entry__body">This kind of reasoning does work no list could. An agent that understands it doesn't need
+          a rule against &ldquo;eliminates errors&rdquo;, another against &ldquo;guarantees compliance&rdquo;, another
+          against &ldquo;never&rdquo; and another against &ldquo;100%&rdquo;. It avoids all of them, along with words I
+          would never have thought to ban, because it knows why the reader flinches.</p>
+        <p class="entry__body">It also changes what the agent writes instead. Give an agent a banned word without the
+          reason, and it swaps in a softer synonym: &ldquo;virtually eliminates&rdquo;. Give it the reason, and it
+          describes the mechanism: what the system checks, when, and what gets recorded. That's the version a Quality
+          reader trusts.</p>
+        <p class="entry__body"><strong>A rule covers one case. A reason covers every case that shares its
+            cause.</strong></p>
+      </section>
+
+      <section class="entry__section">
+        <h2 class="entry__heading">What a useful reason looks like</h2>
+        <p class="entry__body">Most teams already write something like this, and most of it is too vague to act on.
+          &ldquo;Our audience is highly technical.&rdquo; &ldquo;Be precise.&rdquo; &ldquo;Avoid hype.&rdquo; These
+          describe a feeling, not a person, and an agent can't reason from a feeling.</p>
+        <p class="entry__body">A useful reason has three parts: who the reader is, what they're accountable for, and
+          what that means for the copy. Here are three more examples:</p>
+        <ul class="entry__list">
+          <li class="entry__list-item"><strong>Quality.</strong> Heads of Quality answer to auditors and regulators.
+            Anything that sounds like a shortcut around a control will read as a compliance risk, even when it isn't
+            one. Say exactly what is recorded, by whom and when.</li>
+          <li class="entry__list-item"><strong>Process engineering.</strong> Process engineers think in parameters,
+            control strategies and data. Their process data already lives in control systems and historians, so copy
+            that implies otherwise tells them we don't understand their plant. Be specific about which data, and where
+            it comes from.</li>
+          <li class="entry__list-item"><strong>Operations.</strong> Operations leaders are measured on throughput and
+            right-first-time. Most have lived through software rollouts that slowed the floor down before they sped it
+            up. Lead with what changes for the people on shift, and be honest about the transition.</li>
+        </ul>
+        <p class="entry__body">Each of these is a sentence or two, and none of them is a rule. But an agent that has
+          read them makes different choices on the sentences no rule covers, and these choices will be closer to what a
+          human expert would write.</p>
+      </section>
+
+      <section class="entry__section">
+        <h2 class="entry__heading">Where each one lives</h2>
+        <p class="entry__body">In my Claude Code setup, the two halves live in different places because they're
+          enforced differently.</p>
+        <ul class="entry__list">
+          <li class="entry__list-item"><strong>Guardrails live in files and code.</strong> A banned-terms list, an
+            approved claims library and a terminology glossary, each loaded by the agents that need them and checked by
+            hooks that don't rely on the agent's memory.</li>
+          <li class="entry__list-item"><strong>Reasons live with the personas.</strong> Each buyer persona file opens
+            with who that person is and what they're accountable for, before it says anything about messaging. Every
+            writing agent loads the relevant persona before it drafts.</li>
+          <li class="entry__list-item"><strong>Every rule carries its reason.</strong> A rule on its own gets followed
+            literally. A rule with a one-line why gets followed in spirit. &ldquo;Don't call the product &lsquo;fully
+            compliant&rsquo;. Software doesn't make a manufacturer compliant, their processes do, and a Quality reader
+            knows that&rdquo; teaches the agent about more than one phrase.</li>
+        </ul>
+      </section>
+
+      <section class="entry__section">
+        <h2 class="entry__heading">When an agent gets it wrong, diagnose before you add a rule</h2>
+        <p class="entry__body">The habit that stops this turning back into a rulebook is how I handle mistakes. When an
+          agent writes something wrong, the instinct is to add a rule. Before I do, I ask which kind of failure it
+          was.</p>
+        <ul class="entry__list">
+          <li class="entry__list-item"><strong>It broke a guardrail.</strong> The rule existed and the agent didn't
+            follow it. That's an enforcement gap, and if string matching can catch it, it goes into a hook.</li>
+          <li class="entry__list-item"><strong>It made a bad call where no rule applied.</strong> That's a missing or
+            weak reason. A new rule would fix this sentence and nothing else. A sharper reason fixes the whole class of
+            mistake.</li>
+        </ul>
+        <p class="entry__body">Here's an example. A LinkedIn ad aimed at heads of Quality described paper batch records
+          as &ldquo;error-prone and outdated&rdquo;. It didn't break any rule, and to a marketer it reads like a
+          standard pain point. To the reader, it's an accusation. They approved that process, they review every record
+          it produces before a batch is released, and they're the ones who answer for it in front of auditors. Copy
+          that calls it broken asks them to admit they've been running a compliance risk.</p>
+        <p class="entry__body">The tempting fix is to ban &ldquo;error-prone&rdquo;. The agent would then write
+          &ldquo;manual and inconsistent&rdquo;, and the same problem would come straight back. Instead I added a line
+          to the Quality persona: Quality leaders approve and answer for their current processes, so don't describe
+          those processes as broken or risky. Describe what the new approach adds, not what's wrong with what they have.
+          That one line also covers &ldquo;outdated&rdquo;, &ldquo;chaotic&rdquo;, &ldquo;a compliance gap waiting to
+          happen&rdquo; and the variations I'd never have thought to list.</p>
+        <p class="entry__body">Only the binary fixes become rules. Everything else becomes a better reason. That's what
+          keeps the list of rules short enough to stay consistent.</p>
+      </section>
+
+      <section class="entry__section">
+        <h2 class="entry__heading">Where this falls short</h2>
+        <p class="entry__body">Reasons improve an agent's judgement. They don't guarantee it. A model that understands
+          why Quality readers distrust absolutes will still write one occasionally, which is why the guardrails are
+          enforced in code, and why nothing customer-facing ships without a verdict from the subject matter expert
+          reviewer.</p>
+        <p class="entry__body">Reasons can also pull against each other. Operations wants the benefit stated plainly,
+          and Quality wants every benefit qualified. When two reasons conflict, I make the call and record it, so the
+          agents don't relitigate it on every draft.</p>
+        <p class="entry__body">None of this replaces a human expert, either. Customer-facing work still gets a human
+          sign-off. What the reasons change is what reaches that person: fewer drafts that obey every rule and are still
+          wrong.</p>
+      </section>
+
+      <section class="entry__section">
+        <h2 class="entry__heading">Building your own</h2>
+        <ol class="entry__steps">
+          <li class="entry__step"><strong>Split the brief in two.</strong> Keep what must never happen separate from
+            how the reader thinks.</li>
+          <li class="entry__step"><strong>Keep guardrails binary.</strong> If a rule needs judgement to apply, it's a
+            reason in disguise.</li>
+          <li class="entry__step"><strong>Enforce guardrails in code.</strong> If string matching can catch it, don't
+            rely on the agent remembering it.</li>
+          <li class="entry__step"><strong>Write reasons about people, not tone.</strong> Say who the reader is, what
+            they're accountable for and what that means for the copy.</li>
+          <li class="entry__step"><strong>Get your reasons from the people who know the buyer.</strong> Interview your
+            in-house experts, the ones who know how customers work and where the product fits into their day. Then ask
+            customers directly what they're measured on, how they make decisions and what makes them stop trusting a
+            vendor. When someone says they'd reject a claim, ask why. Their answer is your reason.</li>
+          <li class="entry__step"><strong>Attach a why to every rule.</strong> It turns literal compliance into
+            judgement.</li>
+          <li class="entry__step"><strong>Diagnose every mistake.</strong> Was a rule broken, or was a reason missing?
+            Fix the cause, not the sentence.</li>
+        </ol>
+        <p class="entry__body">You can't list every sentence an agent shouldn't write. You can explain who it's writing
+          for, and let it work out the rest.</p>
+      </section>
+    </article>
+  </main>
+
+  <dialog class="email-dialog" id="email-dialog" aria-label="Email address">
+    <p class="email-dialog__text">Prove you're human :)</p>
+    <p class="email-dialog__text">My email address is this site's domain at the most popular email provider in the
+      world. It ends in .com.</p>
+    <button type="button" class="email-dialog__close" aria-label="Close">&#x2715;</button>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>
